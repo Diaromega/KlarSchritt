@@ -1,0 +1,62 @@
+import Foundation
+
+struct Guide {
+    let title: String
+    let en: String
+    let fa: String
+    let steps: [String]
+    init(_ title:String,_ en:String,_ fa:String,_ steps:String) {
+        self.title = title
+        self.en = en
+        self.fa = fa
+        self.steps = steps.components(separatedBy:"|")
+    }
+}
+
+let guides = [
+    Guide("Analysieren","Analyse","تحلیل کردن","Markiere eine auffällige Stelle und notiere die Zeile.|Benenne das Mittel, etwa eine Wiederholung oder einen Gegensatz.|Erkläre die Wirkung und den Bezug zur Aufgabe."),
+    Guide("Vergleichen","Compare","مقایسه کردن","Lege gemeinsame Kriterien fest, etwa Ziele oder Verhalten.|Stelle beide Seiten bei jedem Kriterium direkt gegenüber.|Fasse die wichtigste Gemeinsamkeit und den größten Unterschied zusammen."),
+    Guide("Begründen","Give reasons","دلیل آوردن","Formuliere deine Aussage in einem Satz.|Nenne einen Grund und einen passenden Beleg.|Erkläre, warum der Beleg deine Aussage stützt."),
+    Guide("Beschreiben","Describe","توصیف کردن","Nenne das Thema und gib einen Überblick.|Ordne sichtbare Merkmale in einer sinnvollen Reihenfolge.|Prüfe, ob du bei Beobachtungen geblieben bist."),
+    Guide("Berechnen","Calculate","محاسبه کردن","Schreibe gegebene Werte und die gesuchte Größe mit Einheiten auf.|Wähle die Formel und stelle sie nach der gesuchten Größe um.|Setze die Werte in passenden Einheiten ein und rechne.|Prüfe die Größenordnung und schreibe einen Antwortsatz."),
+    Guide("Erklären","Explain","توضیح دادن","Beschreibe kurz, was passiert.|Zeige die Ursache und die einzelnen Zwischenschritte.|Verbinde Ursache und Folge mit „weil“ oder „deshalb“."),
+    Guide("Erläutern","Explain with an example","با مثال توضیح دادن","Formuliere den Zusammenhang in eigenen Worten.|Wähle ein konkretes Beispiel.|Zeige, wie dein Beispiel den Zusammenhang erklärt."),
+    Guide("Zusammenfassen","Summarise","خلاصه کردن","Markiere pro Abschnitt eine Kernaussage.|Ordne die wichtigsten Aussagen und lass Details weg.|Schreibe in eigenen Worten und ohne persönliche Wertung."),
+    Guide("Beurteilen","Assess","داوری کردن","Lege Kriterien für dein Urteil fest.|Prüfe die Fakten anhand dieser Kriterien.|Wäge die Ergebnisse ab und begründe dein Urteil."),
+    Guide("Bewerten","Evaluate","ارزیابی کردن","Nenne deine Maßstäbe und erkläre, warum sie wichtig sind.|Prüfe Vorteile und Nachteile aus mehreren Perspektiven.|Formuliere ein Urteil und begründe deine Gewichtung."),
+    Guide("Erörtern","Discuss","بحث و بررسی کردن","Formuliere die Streitfrage.|Sammle Argumente und Gegenargumente mit Beispielen.|Wäge beide Seiten ab und begründe deine Position."),
+    Guide("Nennen","List","نام بردن","Prüfe, wie viele Punkte verlangt werden.|Liste die passenden Begriffe kurz auf."),
+    Guide("Interpretieren","Interpret","تفسیر کردن","Formuliere eine Vermutung zur Bedeutung.|Belege sie mit konkreten Textstellen und sprachlichen Beobachtungen.|Überprüfe deine Vermutung und formuliere eine Schlussdeutung."),
+    Guide("Bestimmen","Determine","تعیین کردن","Notiere genau, was gesucht ist.|Wähle eine Methode und zeige deine Schritte.|Prüfe, ob dein Ergebnis alle Bedingungen erfüllt."),
+    Guide("Skizzieren","Sketch","طرح کلی کشیدن","Wähle die wichtigsten Elemente aus.|Zeichne ihre Lage und Beziehungen grob ein.|Beschrifte alle wichtigen Teile und gegebenenfalls die Achsen."),
+    Guide("Charakterisieren","Characterise","توصیف شخصیت","Ordne die Figur in die Handlung ein.|Leite aus Sprache, Verhalten und Beziehungen Eigenschaften ab.|Belege jede wichtige Eigenschaft mit einer Textstelle.|Zeige, ob und wie sich die Figur verändert."),
+    Guide("Untersuchen","Examine","بررسی کردن","Grenze die Fragestellung ein.|Sammle passende Beobachtungen und Belege.|Formuliere, welches Muster du erkennst und was es bedeutet."),
+    Guide("Zeichnen","Draw","رسم کردن","Prüfe, welche Größen oder Formen verlangt werden.|Lege Maßstab und Einteilung fest.|Zeichne genau und ergänze Beschriftungen und Einheiten."),
+    Guide("Belegen","Support with evidence","ارائه شواهد","Formuliere die zu prüfende Aussage.|Suche eine passende Quelle oder Textstelle und gib die Fundstelle an.|Erkläre, wie der Beleg zur Aussage passt."),
+    Guide("Herleiten","Derive","استنتاج کردن","Notiere die gesuchte Beziehung und die Voraussetzungen.|Beginne mit einer bekannten Gleichung und begründe jede Umformung.|Vergleiche das Ergebnis mit der gesuchten Form und prüfe die Einheiten."),
+    Guide("Prüfen","Check","بررسی درستی","Schreibe die Behauptung und ihre Bedingungen auf.|Teste sie mit geeigneten Belegen, Rechnungen oder einem Gegenbeispiel.|Gib an, unter welchen Bedingungen die Behauptung gilt.")
+]
+func detect(_ text:String) -> [Int] {
+    var result = [Int]()
+    for sentence in text.lowercased().components(separatedBy: CharacterSet(charactersIn: ".?!;")) {
+        let words = sentence.components(separatedBy: CharacterSet.letters.inverted).filter { !$0.isEmpty }
+        for (i,word) in words.enumerated() {
+            for (j,g) in guides.enumerated() where !result.contains(j) {
+                let base = String(g.title.lowercased().dropLast(2))
+                var forms = [base,base+"e",base+"en",base+"t",base+"et"]
+                switch g.title {
+                case "Erläutern": forms = ["erläutern","erläutere","erläutre","erläutert"]
+                case "Erörtern": forms = ["erörtern","erörtere","erörtre","erörtert"]
+                case "Vergleichen": forms = ["vergleiche","vergleichen","vergleicht"]
+                case "Zusammenfassen":
+                    if words[i...].contains("zusammen") { forms += ["fass","fasse","fasst","fassen"] }
+                case "Herleiten":
+                    if words[i...].contains("her") { forms += ["leite","leitet","leiten"] }
+                default: break
+                }
+                if forms.contains(word) { result.append(j) }
+            }
+        }
+    }
+    return result
+}
