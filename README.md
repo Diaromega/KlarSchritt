@@ -1,286 +1,135 @@
 # KlarSchritt
 
-[🇩🇪 Deutsch](#deutsch) · [🇬🇧 English](#english)
+[Deutsch](#deutsch) · [English](#english)
 
 ## Deutsch
 
-Offline-Lernhilfe für Macs mit Apple Silicon ab macOS 14.
+Offline-Lernhilfe für Macs mit Apple Silicon ab macOS 14. Baue die App mit `bash build.sh` (siehe unten) und öffne KlarSchritt.app. Zum Ausprobieren ist eine Deutschaufgabe eingetragen. Mit „Neu“ löschst du den aktuellen Entwurf einschließlich Notizen.
 
-KlarSchritt hilft dir, deutsche Schulaufgaben zu verstehen und Schritt für Schritt zu bearbeiten.
+Probiere „Berechne die mittlere Geschwindigkeit und erläutere dein Ergebnis.“ Die Karten zeigen die Bedeutung der Aufgabenwörter auf Englisch und Persisch sowie Arbeitsschritte auf Deutsch. Klicke die Schritte an und übertrage das Ergebnis mit „Plan kopieren“ in deine Notizen.
 
-### Erste Schritte
+Die App speichert einen Entwurf lokal in den macOS-Einstellungen. Sie sendet keine Daten an einen Server. Beim Korrigieren bleiben die Häkchen für weiterhin vorhandene Aufgabenwörter erhalten. Für eine andere Aufgabe wähle „Neu“ (⌘N). Notizen bleiben bis zum Löschen erhalten.
 
-1. Baue die App mit `bash build.sh`.
-2. Öffne `KlarSchritt.app`.
-3. Gib deine Aufgabe ein.
-4. Bearbeite die angezeigten Arbeitsschritte.
-5. Hake erledigte Schritte ab.
+Die Wortliste erkennt häufige deutsche Schulaufträge anhand fester Formen. Mehrfach genannte Aufgabenwörter erscheinen einmal. Die App versteht keine Verneinungen und löst keine Aufgaben. Über das Kreuz und das Auswahlmenü kannst du die Karten korrigieren.
 
-Zum Ausprobieren ist bereits eine Deutschaufgabe eingetragen.
+### Beispielaufgaben aus verschiedenen Fächern
 
-### Beispiel
+Kopiere jeweils eine Aufgabe in das Feld **Aufgabenstellung**. Die letzte Spalte zeigt, welche Karten erscheinen sollten.
 
-> Berechne die mittlere Geschwindigkeit und erläutere dein Ergebnis.
-
-Die App erkennt automatisch die Aufgabenwörter „Berechnen“ und „Erläutern“.
-
-Die Karten zeigen die Bedeutung der Aufgabenwörter auf Englisch und Persisch sowie Arbeitsschritte auf Deutsch.
-
-Mit „Plan kopieren“ kannst du deinen Arbeitsplan in deine Notizen übertragen.
-
-### Funktionen
-
-- 29 verschiedene Aufgabenwörter
-- Automatische Erkennung von Aufgabenwörtern
-- Einfache Schritt-für-Schritt-Anleitungen
-- Deutsche und türkische Benutzeroberfläche
-- Englische und persische Übersetzungen auf den Karten
-- Interaktive Checklisten
-- Fortschrittsanzeige
-- Persönliche Notizen
-- Automatische lokale Speicherung
-- Offline-Nutzung
-- Terminalversion
-
-### Datenschutz
-
-KlarSchritt speichert einen Entwurf lokal in den macOS-Einstellungen.
-
-- Keine Internetverbindung erforderlich
-- Keine Datenübertragung an einen Server
-- Kein Benutzerkonto erforderlich
-
-Beim Korrigieren bleiben die Häkchen für weiterhin vorhandene Aufgabenwörter erhalten.
-
-Für eine neue Aufgabe wähle „Neu“ (⌘N).
-
-Dabei werden nach Bestätigung der aktuelle Entwurf und die Notizen gelöscht.
-
-### Einschränkungen
-
-Die Wortliste erkennt häufige deutsche Schulaufträge anhand fester Wortformen.
-
-Mehrfach genannte Aufgabenwörter erscheinen nur einmal.
-
-Die App versteht keine Verneinungen und löst keine Aufgaben.
-
-Über das Kreuz und das Auswahlmenü kannst du die Karten manuell korrigieren.
+| Fach | Aufgabe zum Kopieren | Erwartete Karten |
+|---|---|---|
+| Deutsch | Charakterisiere die Hauptfigur und belege deine Aussagen mit zwei Zitaten. | Charakterisieren, Belegen |
+| Mathematik | Berechne den Flächeninhalt eines Rechtecks mit den Seitenlängen 8 cm und 5 cm. | Berechnen |
+| Biologie | Vergleiche eine Pflanzenzelle mit einer Tierzelle und nenne zwei Unterschiede. | Vergleichen, Nennen |
+| Physik | Ein Radfahrer fährt 12 km in 30 Minuten. Berechne die mittlere Geschwindigkeit und gib sie in km/h an. | Berechnen, Angeben |
+| Chemie | Beschreibe, was beim Schmelzen von Eis passiert, und erkläre den Vorgang mit dem Teilchenmodell. | Beschreiben, Erklären |
+| Geschichte | Ordne den Fall der Berliner Mauer in den Kalten Krieg ein und erläutere eine Folge für Deutschland. | Einordnen, Erläutern |
+| Geografie | Zeichne den Wasserkreislauf und erkläre die Rolle der Sonne. | Zeichnen, Erklären |
+| Englisch | Fasse den englischen Artikel in drei Sätzen zusammen. | Zusammenfassen |
+| Kunst | Analysiere die Farbwahl im Bild und beschreibe ihre Wirkung. | Analysieren, Beschreiben |
+| Politik | Erörtere die Vor- und Nachteile eines Wahlrechts ab 16 und nimm dazu Stellung. | Erörtern, Stellung nehmen |
 
 ### Entwicklung
 
-Voraussetzungen
-
-- macOS 14 oder neuer
-- Mac mit Apple Silicon
-- Xcode Command Line Tools
-
-App im Projektordner erstellen
+Mit installierten Xcode Command Line Tools im Projektordner bauen
 
 ```bash
 bash build.sh
 ```
 
-Automatische Tests ausführen
+Die Erkennung prüfen
 
 ```bash
 swiftc Planner.swift Tests.swift -o /tmp/KlarSchrittTests && /tmp/KlarSchrittTests
 ```
 
-### Projektstruktur
-
-| Datei | Beschreibung |
-|---|---|
-| `App.swift` | Grafische Benutzeroberfläche |
-| `Planner.swift` | Aufgabenwörter, Übersetzungen und Erkennung |
-| `Console.swift` | Terminalversion |
-| `Tests.swift` | Automatische Tests |
-| `build.sh` | Build-Skript |
-| `README.md` | Dokumentation |
-| `LICENSE` | Lizenz |
-
-Die lokale App ist ad hoc signiert und nicht von Apple notarisiert.
+Planner.swift enthält die Wortliste und Erkennung. App.swift enthält die Oberfläche. Die lokale App ist ad hoc signiert und nicht von Apple notarisiert.
 
 ### Terminalversion
 
-Öffne nach dem Bauen `KlarSchritt.command` per Doppelklick oder führe folgenden Befehl im Projektordner aus.
-
-```bash
-./KlarSchritt.command
-```
-
-Gib eine deutsche Aufgabe pro Zeile ein.
-
-Die Terminalversion zeigt die Arbeitsschritte an und speichert keine Eingaben.
-
-Mit einer leeren Zeile beendest du das Programm.
+Nach dem Bauen öffne `KlarSchritt.command` per Doppelklick oder im Projektordner mit `./KlarSchritt.command`. Gib eine Aufgabe pro Zeile ein. Die Terminalversion zeigt die Schritte an und speichert keine Eingaben.
 
 ### Mitmachen
 
-Hilfe ist willkommen!
-
-- Fehler melden
-- Weitere Aufgabenwörter ergänzen
-- Übersetzungen verbessern
-- Neue Tests schreiben
-- Dokumentation verbessern
-
-Bitte führe vor einem Pull Request die automatischen Tests aus.
+Hilfe ist willkommen. Du kannst Fehler melden, weitere Aufgabenwörter ergänzen, Übersetzungen prüfen oder Tests schreiben. Bitte lass vor einem Pull Request den Test oben laufen.
 
 ### Lizenz
 
-MIT-Lizenz, siehe [LICENSE](LICENSE).
+MIT, siehe [LICENSE](LICENSE).
 
 ---
 
 ## English
 
-KlarSchritt is an offline study assistant for Apple silicon Macs running macOS 14 or later.
+KlarSchritt is an offline study aid for Apple silicon Macs running macOS 14 or later. It turns a German school assignment into a checklist. Build the app with `bash build.sh` as described under [Development](#development), then open `KlarSchritt.app`.
 
-It helps students understand German school assignments and complete them step by step.
+### Try it out
 
-### Getting Started
+The app opens with a sample assignment. The interface is available in German and Turkish. Enter assignments in German, whichever interface language you choose.
 
-1. Build the application using `bash build.sh`.
-2. Open `KlarSchritt.app`.
-3. Enter your assignment in German.
-4. Follow the suggested steps.
-5. Tick off completed steps.
+1. Paste this example into **Aufgabenstellung** (assignment).
 
-A sample German assignment is included so you can try the app immediately.
+   > Berechne die mittlere Geschwindigkeit und erläutere dein Ergebnis.
 
-### Example
+2. Look for two cards. **Berechnen** means “calculate” and **Erläutern** means “explain using an example”. Each card shows the instruction in English and Persian, followed by steps in German.
+3. Click each step as you complete it. If you edit the assignment, completed steps stay checked for instructions that are still present.
+4. Click **Plan kopieren** (copy plan) and paste the checklist into your notes.
 
-> Berechne die mittlere Geschwindigkeit und erläutere dein Ergebnis.
+**Starting a new assignment** clears the current draft, including your notes. Copy anything you want to keep before choosing **Neu** (New, ⌘N) and confirming.
 
-English translation
+### Sample assignments by subject
 
-> Calculate the average speed and explain your result using an example.
+Paste one German example at a time into **Aufgabenstellung** (assignment). The last column lists the German card titles you should see.
 
-The application automatically detects two instruction verbs.
+| Subject | German assignment to copy | Expected cards |
+|---|---|---|
+| German | Charakterisiere die Hauptfigur und belege deine Aussagen mit zwei Zitaten. | Charakterisieren, Belegen |
+| Maths | Berechne den Flächeninhalt eines Rechtecks mit den Seitenlängen 8 cm und 5 cm. | Berechnen |
+| Biology | Vergleiche eine Pflanzenzelle mit einer Tierzelle und nenne zwei Unterschiede. | Vergleichen, Nennen |
+| Physics | Ein Radfahrer fährt 12 km in 30 Minuten. Berechne die mittlere Geschwindigkeit und gib sie in km/h an. | Berechnen, Angeben |
+| Chemistry | Beschreibe, was beim Schmelzen von Eis passiert, und erkläre den Vorgang mit dem Teilchenmodell. | Beschreiben, Erklären |
+| History | Ordne den Fall der Berliner Mauer in den Kalten Krieg ein und erläutere eine Folge für Deutschland. | Einordnen, Erläutern |
+| Geography | Zeichne den Wasserkreislauf und erkläre die Rolle der Sonne. | Zeichnen, Erklären |
+| English | Fasse den englischen Artikel in drei Sätzen zusammen. | Zusammenfassen |
+| Art | Analysiere die Farbwahl im Bild und beschreibe ihre Wirkung. | Analysieren, Beschreiben |
+| Civics | Erörtere die Vor- und Nachteile eines Wahlrechts ab 16 und nimm dazu Stellung. | Erörtern, Stellung nehmen |
 
-- **Berechnen** – Calculate
-- **Erläutern** – Explain using an example
+### Privacy and limits
 
-Each card displays the English and Persian translations of the instruction verb, followed by step-by-step guidance in German.
+KlarSchritt saves one draft locally in macOS preferences. Your notes stay there until you delete them. The app sends no data to a server.
 
-Click **Plan kopieren** (Copy plan) to copy your checklist and paste it into your notes.
-
-### Features
-
-- 29 different instruction verbs
-- Automatic instruction verb detection
-- Simple step-by-step guidance
-- German and Turkish user interfaces
-- English and Persian translations on the cards
-- Interactive checklists
-- Progress tracking
-- Personal notes
-- Automatic local saving
-- Offline functionality
-- Terminal version
-
-### Interface Guide
-
-| German | English |
-|---|---|
-| Aufgabenstellung | Assignment |
-| Dein Arbeitsplan | Your study plan |
-| Meine Notizen | My notes |
-| Neu | New |
-| Plan kopieren | Copy plan |
-| Kopiert | Copied |
-| Alles erledigt! | All done! |
-| Aufgabenwort hinzufügen | Add an instruction verb |
-| Aus dem Plan entfernen | Remove from plan |
-| Alles leeren | Clear everything |
-| Abbrechen | Cancel |
-
-### Privacy
-
-KlarSchritt saves one draft locally in macOS preferences.
-
-- No internet connection required
-- No data sent to a server
-- No user account required
-
-When you edit an assignment, completed steps remain checked for instruction verbs that are still present.
-
-To start a new assignment, select **Neu** (⌘N).
-
-After confirmation, the current draft and notes will be deleted.
-
-### Limitations
-
-KlarSchritt recognises common German school instructions using predefined word forms.
-
-Repeated instruction verbs appear only once.
-
-The application cannot interpret negations or solve assignments.
-
-You can manually remove incorrect cards using the × button or add missing cards using the selection menu.
+KlarSchritt recognises specific forms of common German instruction verbs. It shows each instruction only once, even if it appears several times. It cannot interpret negation or solve assignments. If a card is incorrect, remove it with the × button. Use **Aufgabenwort hinzufügen** (add an instruction) to add a missing card.
 
 ### Development
 
-Requirements
-
-- macOS 14 or later
-- Mac with Apple silicon
-- Xcode Command Line Tools
-
-Build the application from the project directory.
+Install the Xcode Command Line Tools. Open Terminal in the project folder and build the app.
 
 ```bash
 bash build.sh
 ```
 
-Run the automated tests.
+Run the recognition tests from the same folder.
 
 ```bash
 swiftc Planner.swift Tests.swift -o /tmp/KlarSchrittTests && /tmp/KlarSchrittTests
 ```
 
-### Project Structure
+`Planner.swift` contains the word list and recognition logic. `App.swift` contains the user interface. The local build uses an ad hoc signature and has not been notarised by Apple.
 
-| File | Description |
-|---|---|
-| `App.swift` | Graphical user interface |
-| `Planner.swift` | Instruction verbs, translations and detection logic |
-| `Console.swift` | Terminal version |
-| `Tests.swift` | Automated tests |
-| `build.sh` | Build script |
-| `README.md` | Documentation |
-| `LICENSE` | Licence |
+### Terminal version
 
-The locally built application uses an ad hoc signature and has not been notarised by Apple.
-
-### Terminal Version
-
-After building the application, double-click `KlarSchritt.command` or run the following command from the project directory.
+After building, double-click `KlarSchritt.command` or run the following command from the project folder.
 
 ```bash
 ./KlarSchritt.command
 ```
 
-Enter one German assignment per line.
-
-The terminal version displays the suggested steps without saving your input.
-
-Press Return on an empty line to exit.
+Enter one German assignment per line. The terminal version displays the steps without saving your input. Press Return on an empty line to exit.
 
 ### Contributing
 
-Contributions are welcome!
-
-- Report bugs
-- Add new instruction verbs
-- Improve translations
-- Write additional tests
-- Improve the documentation
-
-Please run the automated tests before submitting a pull request.
+You can report bugs, add instruction verbs, review translations or write tests. Please run the recognition tests above before submitting a pull request.
 
 ### Licence
 
-Released under the MIT Licence.
-
-See [LICENSE](LICENSE) for details.
+KlarSchritt is released under the [MIT licence](LICENSE).
