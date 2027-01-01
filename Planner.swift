@@ -69,7 +69,9 @@ let guides = [
 
     Guide("Angeben", "State", "ذکر کردن", "Prüfe, welche Angaben verlangt werden.|Nenne die gesuchten Informationen kurz und genau.|Ergänze bei Messwerten die passende Einheit."),
 
-    Guide("Zuordnen", "Match", "تطبیق دادن", "Prüfe, welche Elemente du einander zuordnen sollst.|Vergleiche ihre Merkmale und verbinde die passenden Elemente.|Prüfe, ob jede Zuordnung zu den Vorgaben passt und ob etwas fehlt.")
+    Guide("Zuordnen", "Match", "تطبیق دادن", "Prüfe, welche Elemente du einander zuordnen sollst.|Vergleiche ihre Merkmale und verbinde die passenden Elemente.|Prüfe, ob jede Zuordnung zu den Vorgaben passt und ob etwas fehlt."),
+
+    Guide("Einordnen", "Put into context", "در بافت مربوط قرار دادن", "Kläre, in welchen Zusammenhang du das Thema einordnen sollst, etwa in eine Epoche oder eine Textsorte.|Suche Merkmale, die für diese Einordnung sprechen.|Nenne den Zusammenhang und begründe deine Einordnung mit den gefundenen Merkmalen.")
 ]
 
 func detect(_ text: String) -> [Int] {
@@ -219,15 +221,31 @@ func detect(_ text: String) -> [Int] {
                         ]
                     }
 
-                case "Zuordnen":
-                    forms += ["zuzuordnen"]
+                case "Zuordnen", "Einordnen":
+                    let prefix = g.title == "Einordnen" ? "ein" : "zu"
 
-                    if words.dropFirst(i + 1).contains("zu") {
-                        forms += [
-                            "ordne",
-                            "ordnet",
-                            "ordnen"
-                        ]
+                    forms += [
+                        prefix + "zuordnen",
+                        prefix + "ordnest"
+                    ]
+
+                    let verbs = [
+                        "ordne",
+                        "ordnet",
+                        "ordnen",
+                        "ordnest"
+                    ]
+
+                    if verbs.contains(word) {
+                        let rest = words
+                            .dropFirst(i + 1)
+                            .prefix { !verbs.contains($0) }
+
+                        if rest.last(where: {
+                            $0 == "ein" || $0 == "zu"
+                        }) == prefix {
+                            forms.append(word)
+                        }
                     }
 
                 default:
