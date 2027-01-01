@@ -67,7 +67,9 @@ let guides = [
 
     Guide("Entwickeln", "Develop", "پرورش دادن", "Kläre das Ziel und die Vorgaben der Aufgabe.|Sammle Ideen und arbeite die passendste Schritt für Schritt aus.|Prüfe, ob dein Ergebnis alle Vorgaben erfüllt, und verbessere es bei Bedarf."),
 
-    Guide("Angeben", "State", "ذکر کردن", "Prüfe, welche Angaben verlangt werden.|Nenne die gesuchten Informationen kurz und genau.|Ergänze bei Messwerten die passende Einheit.")
+    Guide("Angeben", "State", "ذکر کردن", "Prüfe, welche Angaben verlangt werden.|Nenne die gesuchten Informationen kurz und genau.|Ergänze bei Messwerten die passende Einheit."),
+
+    Guide("Zuordnen", "Match", "تطبیق دادن", "Prüfe, welche Elemente du einander zuordnen sollst.|Vergleiche ihre Merkmale und verbinde die passenden Elemente.|Prüfe, ob jede Zuordnung zu den Vorgaben passt und ob etwas fehlt.")
 ]
 
 func detect(_ text: String) -> [Int] {
@@ -214,6 +216,17 @@ func detect(_ text: String) -> [Int] {
                             "gebe",
                             "gibst",
                             "gibt"
+                        ]
+                    }
+
+                case "Zuordnen":
+                    forms += ["zuzuordnen"]
+
+                    if words.dropFirst(i + 1).contains("zu") {
+                        forms += [
+                            "ordne",
+                            "ordnet",
+                            "ordnen"
                         ]
                     }
 
