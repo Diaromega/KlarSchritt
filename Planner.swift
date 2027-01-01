@@ -44,11 +44,43 @@ let guides = [
     Guide("Zuordnen", "Match", "موارد را با هم تطبیق دادن", "Prüfe, was du zuordnen sollst.|Vergleiche die Merkmale und verbinde, was zusammenpasst.|Prüfe, ob alles richtig zugeordnet ist und nichts fehlt."),
     Guide("Einordnen", "Put into context", "موضوع را در چارچوب مناسب قرار دادن", "Kläre, wonach du einordnen sollst, etwa nach Epoche oder Textsorte.|Suche typische Merkmale.|Sage, wo das Thema hingehört. Begründe das mit den Merkmalen.")
 ]
+// Nur die verneinte Rechenanweisung überspringen, nicht den ganzen Satz.
+private func negatedCalculations(in sentence: String) -> Set<Int> {
+    let boundaries: Set<String> = ["und", "oder", "aber", "sondern", "jedoch", "danach", "dann"]
+    let commands: Set<String> = ["berechne", "berechnet", "berechnen"]
+    let modifiers: Set<String> = ["zu", "selbst", "selber", "direkt", "genau", "erneut", "noch", "einmal", "mehr", "ausdrücklich", "bitte"]
+    var ignored = Set<Int>()
+    var offset = 0
+
+    for clause in sentence.components(separatedBy: CharacterSet(charactersIn: ",:\n")) {
+        let tokens = clause.components(separatedBy: CharacterSet.letters.inverted).filter { !$0.isEmpty }
+        defer { offset += tokens.count }
+        for i in tokens.indices where tokens[i] == "nicht" {
+            let after = tokens.dropFirst(i + 1)
+            if let next = after.first, ["nur", "bloß", "allein", "ausschließlich"].contains(next) {
+                continue
+            }
+            if let j = after.firstIndex(where: { !modifiers.contains($0) }), commands.contains(tokens[j]) {
+                ignored.insert(offset + j)
+                continue
+            }
+            // Auch „Berechne den Wert nicht“ und „Berechnen Sie ihn nicht“.
+            if let j = tokens[..<i].lastIndex(where: { commands.contains($0) || boundaries.contains($0) }),
+               commands.contains(tokens[j]),
+               after.first.map({ boundaries.contains($0) || $0 == "mehr" }) ?? true {
+                ignored.insert(offset + j)
+            }
+        }
+    }
+    return ignored
+}
+
 func detect(_ text:String) -> [Int] {
     var result = [Int]()
     for sentence in text.lowercased().components(separatedBy: CharacterSet(charactersIn: ".?!;")) {
         let words = sentence.components(separatedBy: CharacterSet.letters.inverted).filter { !$0.isEmpty }
-        for (i,word) in words.enumerated() {
+        let ignored = words.contains("nicht") ? negatedCalculations(in: sentence) : []
+        for (i,word) in words.enumerated() where !ignored.contains(i) {
             for (j,g) in guides.enumerated() where !result.contains(j) {
                 let base = String(g.title.lowercased().dropLast(2))
                 var forms = [base,base+"e",base+"en",base+"t",base+"et"]
