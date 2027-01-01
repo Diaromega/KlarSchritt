@@ -63,7 +63,9 @@ let guides = [
 
     Guide("Stellung nehmen", "Take a position", "موضع گرفتن", "Formuliere deine Meinung zur Streitfrage in einem Satz.|Begründe deine Position mit Argumenten und passenden Beispielen.|Gehe auf ein Gegenargument ein und erkläre, was für dich den Ausschlag gibt."),
 
-    Guide("Erschließen", "Infer", "استنباط کردن", "Kläre, was du aus dem Material herausfinden sollst.|Markiere Hinweise und überlege, wie sie zusammenpassen.|Formuliere deine Schlussfolgerung und zeige, welche Hinweise sie stützen.")
+    Guide("Erschließen", "Infer", "استنباط کردن", "Kläre, was du aus dem Material herausfinden sollst.|Markiere Hinweise und überlege, wie sie zusammenpassen.|Formuliere deine Schlussfolgerung und zeige, welche Hinweise sie stützen."),
+
+    Guide("Entwickeln", "Develop", "پرورش دادن", "Kläre das Ziel und die Vorgaben der Aufgabe.|Sammle Ideen und arbeite die passendste Schritt für Schritt aus.|Prüfe, ob dein Ergebnis alle Vorgaben erfüllt, und verbessere es bei Bedarf.")
 ]
 
 func detect(_ text: String) -> [Int] {
@@ -116,19 +118,33 @@ func detect(_ text: String) -> [Int] {
 
                 case "Zusammenfassen":
                     if words[i...].contains("zusammen") {
-                        forms += ["fass", "fasse", "fasst", "fassen"]
+                        forms += [
+                            "fass",
+                            "fasse",
+                            "fasst",
+                            "fassen"
+                        ]
                     }
 
                 case "Herleiten":
                     if words[i...].contains("her") {
-                        forms += ["leite", "leitet", "leiten"]
+                        forms += [
+                            "leite",
+                            "leitet",
+                            "leiten"
+                        ]
                     }
 
                 case "Darstellen":
                     forms += ["darzustellen"]
 
                     if words[i...].contains("dar") {
-                        forms += ["stell", "stelle", "stellt", "stellen"]
+                        forms += [
+                            "stell",
+                            "stelle",
+                            "stellt",
+                            "stellen"
+                        ]
                     }
 
                 case "Stellung nehmen":
@@ -166,6 +182,16 @@ func detect(_ text: String) -> [Int] {
                         "erschliesse",
                         "erschliessen",
                         "erschliesst"
+                    ]
+
+                case "Entwickeln":
+                    forms = [
+                        "entwickeln",
+                        "entwickle",
+                        "entwickele",
+                        "entwickelt",
+                        "entwickel",
+                        "entwickelst"
                     ]
 
                 default:
