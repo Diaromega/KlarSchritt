@@ -61,7 +61,9 @@ let guides = [
 
     Guide("Darstellen", "Present", "ارائه کردن", "Wähle die wichtigsten Informationen zur Aufgabe aus.|Ordne sie nach Themen oder in zeitlicher Reihenfolge.|Zeige die Zusammenhänge sachlich und übersichtlich, etwa in einem Text, einer Tabelle oder einem Diagramm."),
 
-    Guide("Stellung nehmen", "Take a position", "موضع گرفتن", "Formuliere deine Meinung zur Streitfrage in einem Satz.|Begründe deine Position mit Argumenten und passenden Beispielen.|Gehe auf ein Gegenargument ein und erkläre, was für dich den Ausschlag gibt.")
+    Guide("Stellung nehmen", "Take a position", "موضع گرفتن", "Formuliere deine Meinung zur Streitfrage in einem Satz.|Begründe deine Position mit Argumenten und passenden Beispielen.|Gehe auf ein Gegenargument ein und erkläre, was für dich den Ausschlag gibt."),
+
+    Guide("Erschließen", "Infer", "استنباط کردن", "Kläre, was du aus dem Material herausfinden sollst.|Markiere Hinweise und überlege, wie sie zusammenpassen.|Formuliere deine Schlussfolgerung und zeige, welche Hinweise sie stützen.")
 ]
 
 func detect(_ text: String) -> [Int] {
@@ -155,6 +157,16 @@ func detect(_ text: String) -> [Int] {
 
                     result.append(j)
                     continue
+
+                case "Erschließen":
+                    forms += [
+                        "erschließt",
+                        "erschloss",
+                        "erschlossen",
+                        "erschliesse",
+                        "erschliessen",
+                        "erschliesst"
+                    ]
 
                 default:
                     break
