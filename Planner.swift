@@ -19,7 +19,7 @@ let guides = [
 
     Guide("Vergleichen", "Compare", "مقایسه کردن", "Lege gemeinsame Kriterien fest, etwa Ziele oder Verhalten.|Stelle beide Seiten bei jedem Kriterium direkt gegenüber.|Fasse die wichtigste Gemeinsamkeit und den größten Unterschied zusammen."),
 
-    Guide("Begründen", "Give reasons", "دلیل آوردن", "Formuliere deine Aussage in einem Satz.|Nenne einen Grund und einen passenden Beleg.|Erkläre, warum der Beleg deine Aussage stützt."),
+    Guide("Begründen", "Justify your answer", "دلیل آوردن", "Formuliere deine Aussage in einem Satz.|Nenne einen Grund und einen passenden Beleg.|Erkläre, warum der Beleg deine Aussage stützt."),
 
     Guide("Beschreiben", "Describe", "توصیف کردن", "Nenne das Thema und gib einen Überblick.|Ordne sichtbare Merkmale in einer sinnvollen Reihenfolge.|Prüfe, ob du bei Beobachtungen geblieben bist."),
 
@@ -27,7 +27,7 @@ let guides = [
 
     Guide("Erklären", "Explain", "توضیح دادن", "Beschreibe kurz, was passiert.|Zeige die Ursache und die einzelnen Zwischenschritte.|Verbinde Ursache und Folge mit „weil“ oder „deshalb“."),
 
-    Guide("Erläutern", "Explain with an example", "با مثال توضیح دادن", "Formuliere den Zusammenhang in eigenen Worten.|Wähle ein konkretes Beispiel.|Zeige, wie dein Beispiel den Zusammenhang erklärt."),
+    Guide("Erläutern", "Explain using an example", "با مثال توضیح دادن", "Formuliere den Zusammenhang in eigenen Worten.|Wähle ein konkretes Beispiel.|Zeige, wie dein Beispiel den Zusammenhang erklärt."),
 
     Guide("Zusammenfassen", "Summarise", "خلاصه کردن", "Markiere pro Abschnitt eine Kernaussage.|Ordne die wichtigsten Aussagen und lass Details weg.|Schreibe in eigenen Worten und ohne persönliche Wertung."),
 
@@ -35,7 +35,7 @@ let guides = [
 
     Guide("Bewerten", "Evaluate", "بر اساس معیارها ارزیابی کردن", "Nenne deine Maßstäbe und erkläre, warum sie wichtig sind.|Prüfe Vorteile und Nachteile aus mehreren Perspektiven.|Formuliere ein Urteil und begründe deine Gewichtung."),
 
-    Guide("Erörtern", "Discuss", "دیدگاه‌های مختلف را بررسی کردن", "Formuliere die Streitfrage.|Sammle Argumente und Gegenargumente mit Beispielen.|Wäge beide Seiten ab und begründe deine Position."),
+    Guide("Erörtern", "Discuss both sides", "دیدگاه‌های مختلف را بررسی کردن", "Formuliere die Streitfrage.|Sammle Argumente und Gegenargumente mit Beispielen.|Wäge beide Seiten ab und begründe deine Position."),
 
     Guide("Nennen", "List", "نام بردن", "Prüfe, wie viele Punkte verlangt werden.|Liste die passenden Begriffe kurz auf."),
 
@@ -45,23 +45,23 @@ let guides = [
 
     Guide("Skizzieren", "Sketch", "طرح کلی کشیدن", "Wähle die wichtigsten Elemente aus.|Zeichne ihre Lage und Beziehungen grob ein.|Beschrifte alle wichtigen Teile und gegebenenfalls die Achsen."),
 
-    Guide("Charakterisieren", "Characterise", "ویژگی‌های شخصیت داستان را شرح دادن", "Ordne die Figur in die Handlung ein.|Leite aus Sprache, Verhalten und Beziehungen Eigenschaften ab.|Belege jede wichtige Eigenschaft mit einer Textstelle.|Zeige, ob und wie sich die Figur verändert."),
+    Guide("Charakterisieren", "Analyse a character", "ویژگی‌های شخصیت داستان را شرح دادن", "Ordne die Figur in die Handlung ein.|Leite aus Sprache, Verhalten und Beziehungen Eigenschaften ab.|Belege jede wichtige Eigenschaft mit einer Textstelle.|Zeige, ob und wie sich die Figur verändert."),
 
     Guide("Untersuchen", "Examine", "بررسی کردن", "Grenze die Fragestellung ein.|Sammle passende Beobachtungen und Belege.|Formuliere, welches Muster du erkennst und was es bedeutet."),
 
     Guide("Zeichnen", "Draw", "رسم کردن", "Prüfe, welche Größen oder Formen verlangt werden.|Lege Maßstab und Einteilung fest.|Zeichne genau und ergänze Beschriftungen und Einheiten."),
 
-    Guide("Belegen", "Support with evidence", "برای ادعا شواهد آوردن", "Formuliere die zu prüfende Aussage.|Suche eine passende Quelle oder Textstelle und gib die Fundstelle an.|Erkläre, wie der Beleg zur Aussage passt."),
+    Guide("Belegen", "Support your claim with evidence", "برای ادعا شواهد آوردن", "Formuliere die zu prüfende Aussage.|Suche eine passende Quelle oder Textstelle und gib die Fundstelle an.|Erkläre, wie der Beleg zur Aussage passt."),
 
     Guide("Herleiten", "Derive", "رابطه‌ای را مرحله‌به‌مرحله به دست آوردن", "Notiere die gesuchte Beziehung und die Voraussetzungen.|Beginne mit einer bekannten Gleichung und begründe jede Umformung.|Vergleiche das Ergebnis mit der gesuchten Form und prüfe die Einheiten."),
 
-    Guide("Prüfen", "Check", "درستی یک ادعا را بررسی کردن", "Schreibe die Behauptung und ihre Bedingungen auf.|Teste sie mit geeigneten Belegen, Rechnungen oder einem Gegenbeispiel.|Gib an, unter welchen Bedingungen die Behauptung gilt."),
+    Guide("Prüfen", "Test a claim", "درستی یک ادعا را بررسی کردن", "Schreibe die Behauptung und ihre Bedingungen auf.|Teste sie mit geeigneten Belegen, Rechnungen oder einem Gegenbeispiel.|Gib an, unter welchen Bedingungen die Behauptung gilt."),
 
     Guide("Definieren", "Define", "تعریف کردن", "Nenne den Begriff und ordne ihn einer Oberkategorie zu.|Nenne die Merkmale, die ihn von ähnlichen Begriffen unterscheiden.|Prüfe deine Definition an einem Beispiel."),
 
     Guide("Darstellen", "Present", "مطالب را منظم ارائه دادن", "Wähle die wichtigsten Informationen zur Aufgabe aus.|Ordne sie nach Themen oder in zeitlicher Reihenfolge.|Zeige die Zusammenhänge sachlich und übersichtlich, etwa in einem Text, einer Tabelle oder einem Diagramm."),
 
-    Guide("Stellung nehmen", "Take a position", "نظر خود را با دلیل بیان کردن", "Formuliere deine Meinung zur Streitfrage in einem Satz.|Begründe deine Position mit Argumenten und passenden Beispielen.|Gehe auf ein Gegenargument ein und erkläre, was für dich den Ausschlag gibt."),
+    Guide("Stellung nehmen", "State and justify your position", "نظر خود را با دلیل بیان کردن", "Formuliere deine Meinung zur Streitfrage in einem Satz.|Begründe deine Position mit Argumenten und passenden Beispielen.|Gehe auf ein Gegenargument ein und erkläre, was für dich den Ausschlag gibt."),
 
     Guide("Erschließen", "Infer", "از روی نشانه‌ها نتیجه گرفتن", "Kläre, was du aus dem Material herausfinden sollst.|Markiere Hinweise und überlege, wie sie zusammenpassen.|Formuliere deine Schlussfolgerung und zeige, welche Hinweise sie stützen."),
 
