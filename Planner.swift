@@ -31,9 +31,9 @@ let guides = [
 
     Guide("Zusammenfassen", "Summarise", "خلاصه کردن", "Markiere pro Abschnitt eine Kernaussage.|Ordne die wichtigsten Aussagen und lass Details weg.|Schreibe in eigenen Worten und ohne persönliche Wertung."),
 
-    Guide("Beurteilen", "Assess", "داوری کردن", "Lege Kriterien für dein Urteil fest.|Prüfe die Fakten anhand dieser Kriterien.|Wäge die Ergebnisse ab und begründe dein Urteil."),
+    Guide("Beurteilen", "Assess", "بر اساس شواهد داوری کردن", "Lege Kriterien für dein Urteil fest.|Prüfe die Fakten anhand dieser Kriterien.|Wäge die Ergebnisse ab und begründe dein Urteil."),
 
-    Guide("Bewerten", "Evaluate", "ارزیابی کردن", "Nenne deine Maßstäbe und erkläre, warum sie wichtig sind.|Prüfe Vorteile und Nachteile aus mehreren Perspektiven.|Formuliere ein Urteil und begründe deine Gewichtung."),
+    Guide("Bewerten", "Evaluate", "ارزش‌گذاری کردن", "Nenne deine Maßstäbe und erkläre, warum sie wichtig sind.|Prüfe Vorteile und Nachteile aus mehreren Perspektiven.|Formuliere ein Urteil und begründe deine Gewichtung."),
 
     Guide("Erörtern", "Discuss", "بحث و بررسی کردن", "Formuliere die Streitfrage.|Sammle Argumente und Gegenargumente mit Beispielen.|Wäge beide Seiten ab und begründe deine Position."),
 
@@ -45,31 +45,33 @@ let guides = [
 
     Guide("Skizzieren", "Sketch", "طرح کلی کشیدن", "Wähle die wichtigsten Elemente aus.|Zeichne ihre Lage und Beziehungen grob ein.|Beschrifte alle wichtigen Teile und gegebenenfalls die Achsen."),
 
-    Guide("Charakterisieren", "Characterise", "توصیف شخصیت", "Ordne die Figur in die Handlung ein.|Leite aus Sprache, Verhalten und Beziehungen Eigenschaften ab.|Belege jede wichtige Eigenschaft mit einer Textstelle.|Zeige, ob und wie sich die Figur verändert."),
+    Guide("Charakterisieren", "Characterise", "ویژگی‌های شخصیت را توصیف کردن", "Ordne die Figur in die Handlung ein.|Leite aus Sprache, Verhalten und Beziehungen Eigenschaften ab.|Belege jede wichtige Eigenschaft mit einer Textstelle.|Zeige, ob und wie sich die Figur verändert."),
 
     Guide("Untersuchen", "Examine", "بررسی کردن", "Grenze die Fragestellung ein.|Sammle passende Beobachtungen und Belege.|Formuliere, welches Muster du erkennst und was es bedeutet."),
 
     Guide("Zeichnen", "Draw", "رسم کردن", "Prüfe, welche Größen oder Formen verlangt werden.|Lege Maßstab und Einteilung fest.|Zeichne genau und ergänze Beschriftungen und Einheiten."),
 
-    Guide("Belegen", "Support with evidence", "ارائه شواهد", "Formuliere die zu prüfende Aussage.|Suche eine passende Quelle oder Textstelle und gib die Fundstelle an.|Erkläre, wie der Beleg zur Aussage passt."),
+    Guide("Belegen", "Support with evidence", "برای یک ادعا شواهد آوردن", "Formuliere die zu prüfende Aussage.|Suche eine passende Quelle oder Textstelle und gib die Fundstelle an.|Erkläre, wie der Beleg zur Aussage passt."),
 
-    Guide("Herleiten", "Derive", "استنتاج کردن", "Notiere die gesuchte Beziehung und die Voraussetzungen.|Beginne mit einer bekannten Gleichung und begründe jede Umformung.|Vergleiche das Ergebnis mit der gesuchten Form und prüfe die Einheiten."),
+    Guide("Herleiten", "Derive", "رابطه را گام‌به‌گام به دست آوردن", "Notiere die gesuchte Beziehung und die Voraussetzungen.|Beginne mit einer bekannten Gleichung und begründe jede Umformung.|Vergleiche das Ergebnis mit der gesuchten Form und prüfe die Einheiten."),
 
-    Guide("Prüfen", "Check", "بررسی درستی", "Schreibe die Behauptung und ihre Bedingungen auf.|Teste sie mit geeigneten Belegen, Rechnungen oder einem Gegenbeispiel.|Gib an, unter welchen Bedingungen die Behauptung gilt."),
+    Guide("Prüfen", "Check", "درستی یک ادعا را بررسی کردن", "Schreibe die Behauptung und ihre Bedingungen auf.|Teste sie mit geeigneten Belegen, Rechnungen oder einem Gegenbeispiel.|Gib an, unter welchen Bedingungen die Behauptung gilt."),
 
     Guide("Definieren", "Define", "تعریف کردن", "Nenne den Begriff und ordne ihn einer Oberkategorie zu.|Nenne die Merkmale, die ihn von ähnlichen Begriffen unterscheiden.|Prüfe deine Definition an einem Beispiel."),
 
-    Guide("Darstellen", "Present", "ارائه کردن", "Wähle die wichtigsten Informationen zur Aufgabe aus.|Ordne sie nach Themen oder in zeitlicher Reihenfolge.|Zeige die Zusammenhänge sachlich und übersichtlich, etwa in einem Text, einer Tabelle oder einem Diagramm."),
+    Guide("Darstellen", "Present", "مطالب را به‌صورت منظم ارائه کردن", "Wähle die wichtigsten Informationen zur Aufgabe aus.|Ordne sie nach Themen oder in zeitlicher Reihenfolge.|Zeige die Zusammenhänge sachlich und übersichtlich, etwa in einem Text, einer Tabelle oder einem Diagramm."),
 
-    Guide("Stellung nehmen", "Take a position", "موضع گرفتن", "Formuliere deine Meinung zur Streitfrage in einem Satz.|Begründe deine Position mit Argumenten und passenden Beispielen.|Gehe auf ein Gegenargument ein und erkläre, was für dich den Ausschlag gibt."),
+    Guide("Stellung nehmen", "Take a position", "نظر خود را با دلیل بیان کردن", "Formuliere deine Meinung zur Streitfrage in einem Satz.|Begründe deine Position mit Argumenten und passenden Beispielen.|Gehe auf ein Gegenargument ein und erkläre, was für dich den Ausschlag gibt."),
 
     Guide("Erschließen", "Infer", "استنباط کردن", "Kläre, was du aus dem Material herausfinden sollst.|Markiere Hinweise und überlege, wie sie zusammenpassen.|Formuliere deine Schlussfolgerung und zeige, welche Hinweise sie stützen."),
 
-    Guide("Entwickeln", "Develop", "پرورش دادن", "Kläre das Ziel und die Vorgaben der Aufgabe.|Sammle Ideen und arbeite die passendste Schritt für Schritt aus.|Prüfe, ob dein Ergebnis alle Vorgaben erfüllt, und verbessere es bei Bedarf."),
+    Guide("Entwickeln", "Develop", "ایده‌ای را پروراندن یا راه‌حلی طراحی کردن", "Kläre das Ziel und die Vorgaben der Aufgabe.|Sammle Ideen und arbeite die passendste Schritt für Schritt aus.|Prüfe, ob dein Ergebnis alle Vorgaben erfüllt, und verbessere es bei Bedarf."),
 
     Guide("Angeben", "State", "ذکر کردن", "Prüfe, welche Angaben verlangt werden.|Nenne die gesuchten Informationen kurz und genau.|Ergänze bei Messwerten die passende Einheit."),
 
-    Guide("Zuordnen", "Match", "تطبیق دادن", "Prüfe, welche Elemente du einander zuordnen sollst.|Vergleiche ihre Merkmale und verbinde die passenden Elemente.|Prüfe, ob jede Zuordnung zu den Vorgaben passt und ob etwas fehlt.")
+    Guide("Zuordnen", "Match", "موارد مرتبط را با هم تطبیق دادن", "Prüfe, welche Elemente du einander zuordnen sollst.|Vergleiche ihre Merkmale und verbinde die passenden Elemente.|Prüfe, ob jede Zuordnung zu den Vorgaben passt und ob etwas fehlt."),
+
+    Guide("Einordnen", "Put into context", "جایگاه موضوع را در یک چارچوب مشخص کردن", "Kläre, in welchen Zusammenhang du das Thema einordnen sollst, etwa in eine Epoche oder eine Textsorte.|Suche Merkmale, die für diese Einordnung sprechen.|Nenne den Zusammenhang und begründe deine Einordnung mit den gefundenen Merkmalen.")
 ]
 
 func detect(_ text: String) -> [Int] {
@@ -219,15 +221,31 @@ func detect(_ text: String) -> [Int] {
                         ]
                     }
 
-                case "Zuordnen":
-                    forms += ["zuzuordnen"]
+                case "Zuordnen", "Einordnen":
+                    let prefix = g.title == "Einordnen" ? "ein" : "zu"
 
-                    if words.dropFirst(i + 1).contains("zu") {
-                        forms += [
-                            "ordne",
-                            "ordnet",
-                            "ordnen"
-                        ]
+                    forms += [
+                        prefix + "zuordnen",
+                        prefix + "ordnest"
+                    ]
+
+                    let verbs = [
+                        "ordne",
+                        "ordnet",
+                        "ordnen",
+                        "ordnest"
+                    ]
+
+                    if verbs.contains(word) {
+                        let rest = words
+                            .dropFirst(i + 1)
+                            .prefix { !verbs.contains($0) }
+
+                        if rest.last(where: {
+                            $0 == "ein" || $0 == "zu"
+                        }) == prefix {
+                            forms.append(word)
+                        }
                     }
 
                 default:
