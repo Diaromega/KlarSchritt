@@ -65,7 +65,9 @@ let guides = [
 
     Guide("Erschließen", "Infer", "استنباط کردن", "Kläre, was du aus dem Material herausfinden sollst.|Markiere Hinweise und überlege, wie sie zusammenpassen.|Formuliere deine Schlussfolgerung und zeige, welche Hinweise sie stützen."),
 
-    Guide("Entwickeln", "Develop", "پرورش دادن", "Kläre das Ziel und die Vorgaben der Aufgabe.|Sammle Ideen und arbeite die passendste Schritt für Schritt aus.|Prüfe, ob dein Ergebnis alle Vorgaben erfüllt, und verbessere es bei Bedarf.")
+    Guide("Entwickeln", "Develop", "پرورش دادن", "Kläre das Ziel und die Vorgaben der Aufgabe.|Sammle Ideen und arbeite die passendste Schritt für Schritt aus.|Prüfe, ob dein Ergebnis alle Vorgaben erfüllt, und verbessere es bei Bedarf."),
+
+    Guide("Angeben", "State", "ذکر کردن", "Prüfe, welche Angaben verlangt werden.|Nenne die gesuchten Informationen kurz und genau.|Ergänze bei Messwerten die passende Einheit.")
 ]
 
 func detect(_ text: String) -> [Int] {
@@ -193,6 +195,27 @@ func detect(_ text: String) -> [Int] {
                         "entwickel",
                         "entwickelst"
                     ]
+
+                case "Angeben":
+                    forms = [
+                        "angeben",
+                        "angebe",
+                        "angebt",
+                        "angibst",
+                        "angibt",
+                        "anzugeben"
+                    ]
+
+                    if words.dropFirst(i + 1).contains("an") {
+                        forms += [
+                            "gib",
+                            "gebt",
+                            "geben",
+                            "gebe",
+                            "gibst",
+                            "gibt"
+                        ]
+                    }
 
                 default:
                     break
