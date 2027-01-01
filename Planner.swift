@@ -35,7 +35,8 @@ let guides = [
     Guide("Belegen","Support with evidence","ارائه شواهد","Formuliere die zu prüfende Aussage.|Suche eine passende Quelle oder Textstelle und gib die Fundstelle an.|Erkläre, wie der Beleg zur Aussage passt."),
     Guide("Herleiten","Derive","استنتاج کردن","Notiere die gesuchte Beziehung und die Voraussetzungen.|Beginne mit einer bekannten Gleichung und begründe jede Umformung.|Vergleiche das Ergebnis mit der gesuchten Form und prüfe die Einheiten."),
     Guide("Prüfen","Check","بررسی درستی","Schreibe die Behauptung und ihre Bedingungen auf.|Teste sie mit geeigneten Belegen, Rechnungen oder einem Gegenbeispiel.|Gib an, unter welchen Bedingungen die Behauptung gilt."),
-    Guide("Definieren","Define","تعریف کردن","Nenne den Begriff und ordne ihn einer Oberkategorie zu.|Nenne die Merkmale, die ihn von ähnlichen Begriffen unterscheiden.|Prüfe deine Definition an einem Beispiel.")
+    Guide("Definieren","Define","تعریف کردن","Nenne den Begriff und ordne ihn einer Oberkategorie zu.|Nenne die Merkmale, die ihn von ähnlichen Begriffen unterscheiden.|Prüfe deine Definition an einem Beispiel."),
+    Guide("Darstellen", "Present", "ارائه کردن", "Wähle die wichtigsten Informationen zur Aufgabe aus.|Ordne sie nach Themen oder in zeitlicher Reihenfolge.|Zeige die Zusammenhänge sachlich und übersichtlich, etwa in einem Text, einer Tabelle oder einem Diagramm.")
 ]
 func detect(_ text:String) -> [Int] {
     var result = [Int]()
@@ -53,6 +54,11 @@ func detect(_ text:String) -> [Int] {
                     if words[i...].contains("zusammen") { forms += ["fass","fasse","fasst","fassen"] }
                 case "Herleiten":
                     if words[i...].contains("her") { forms += ["leite","leitet","leiten"] }
+                case "Darstellen":
+                    forms += ["darzustellen"]
+                    if words[i...].contains("dar") {
+                        forms += ["stell", "stelle", "stellt", "stellen"]
+                    }
                 default: break
                 }
                 if forms.contains(word) { result.append(j) }
