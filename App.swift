@@ -1,12 +1,12 @@
 import SwiftUI
 import AppKit
+import UniformTypeIdentifiers
 
 @main
 struct KlarSchritt: App {
     var body: some Scene {
         Window("KlarSchritt", id: "main") {
             Desk()
-                .preferredColorScheme(.light)
         }
         .defaultSize(width: 990, height: 680)
     }
@@ -14,10 +14,23 @@ struct KlarSchritt: App {
 
 let demo = "Vergleiche die Ziele der beiden Figuren und begründe, welche Entscheidung du überzeugender findest."
 
-let teal = Color(red: 0.03, green: 0.39, blue: 0.35)
-let ink = Color(red: 0.09, green: 0.17, blue: 0.22)
-
 struct Desk: View {
+
+    @AppStorage("appearance") private var appearance = "system"
+    @AppStorage("readingSize") private var readingSize = 15
+    @Environment(\.colorScheme) private var scheme
+    @SceneStorage("showSettings") private var showSettings = false
+    @SceneStorage("resetRequested") private var resetRequested = false
+    @SceneStorage("saveError") private var saveError: String?
+
+    private var size: CGFloat { CGFloat(readingSize) }
+    private var teal: Color {
+        scheme == .dark ? Color(red: 0.39, green: 0.87, blue: 0.78)
+                        : Color(red: 0.03, green: 0.39, blue: 0.35)
+    }
+    private var paper: Color {
+        scheme == .dark ? Color(white: 0.16) : .white
+    }
 
     // MARK: - Sprache
 
@@ -84,7 +97,7 @@ struct Desk: View {
 
     // MARK: - Plan kopieren
 
-    func copyPlan() {
+    var planText: String {
         var lines = [question]
 
         for i in ids {
@@ -99,10 +112,27 @@ struct Desk: View {
 
         lines.append("\n" + memo)
 
+        return lines.joined(separator: "\n")
+    }
+
+    private func savePlan() {
+        let panel = NSSavePanel()
+        panel.allowedContentTypes = [.plainText]
+        panel.nameFieldStringValue = "KlarSchritt.txt"
+        panel.canCreateDirectories = true
+        guard panel.runModal() == .OK, let url = panel.url else { return }
+        do {
+            try planText.write(to: url, atomically: true, encoding: .utf8)
+        } catch {
+            saveError = error.localizedDescription
+        }
+    }
+
+    func copyPlan() {
         NSPasteboard.general.clearContents()
 
         copied = NSPasteboard.general.setString(
-            lines.joined(separator: "\n"),
+            planText,
             forType: .string
         )
 
@@ -221,17 +251,55 @@ struct Desk: View {
                 maxHeight: .infinity,
                 alignment: .topLeading
             )
-            .background(
-                Color(
-                    red: 0.95,
-                    green: 0.96,
-                    blue: 0.95
-                )
-            )
+            .background(scheme == .dark ? Color(white: 0.10) : Color(red: 0.95, green: 0.96, blue: 0.95))
         }
-        .foregroundStyle(ink)
+        .foregroundStyle(Color.primary)
         .tint(teal)
         .frame(minWidth: 815, minHeight: 560)
+        .preferredColorScheme(appearance == "system" ? nil : (appearance == "dark" ? .dark : .light))
+        .toolbar {
+            ToolbarItemGroup {
+                Button(action: savePlan) {
+                    Label(ui("Plan speichern", "Planı kaydet"), systemImage: "square.and.arrow.down")
+                }
+                .help(ui("Plan als Textdatei speichern", "Planı metin dosyası olarak kaydet"))
+                .keyboardShortcut("s")
+                Button { resetRequested = true } label: {
+                    Label(ui("Häkchen zurücksetzen", "İşaretleri kaldır"), systemImage: "arrow.counterclockwise")
+                }
+                .help(ui("Häkchen zurücksetzen", "İşaretleri kaldır"))
+                .disabled(checks.isEmpty)
+                .confirmationDialog(ui("Alle Häkchen entfernen?", "Tüm işaretler kaldırılsın mı?"),
+                                    isPresented: $resetRequested, titleVisibility: .visible) {
+                    Button(ui("Zurücksetzen", "Sıfırla"), role: .destructive) { done = "" }
+                    Button(ui("Abbrechen", "İptal"), role: .cancel) {}
+                } message: {
+                    Text(ui("Aufgabe, Karten und Notizen bleiben erhalten.", "Soru, kartlar ve notlar korunur."))
+                }
+                Button { showSettings.toggle() } label: {
+                    Label(ui("Darstellung", "Görünüm"), systemImage: "textformat.size")
+                }
+                .help(ui("Design und Schriftgröße", "Tema ve yazı boyutu"))
+                .popover(isPresented: $showSettings) {
+                    VStack(alignment: .leading, spacing: 16) {
+                        Text(ui("Darstellung", "Görünüm")).font(.headline)
+                        Picker(ui("Design", "Tema"), selection: $appearance) {
+                            Text(ui("System", "Sistem")).tag("system")
+                            Text(ui("Hell", "Açık")).tag("light")
+                            Text(ui("Dunkel", "Koyu")).tag("dark")
+                        }.pickerStyle(.segmented).labelsHidden()
+                        Stepper(ui("Schriftgröße", "Yazı boyutu") + " · \(readingSize) pt",
+                                value: $readingSize, in: 13...24)
+                        Text(ui("Dein Arbeitsplan", "Çalışma planın")).font(.system(size: size))
+                        Button(ui("Standardgröße", "Varsayılan boyut")) { readingSize = 15 }
+                    }.frame(width: 260).padding(20)
+                }
+            }
+        }
+        .alert(ui("Speichern fehlgeschlagen", "Kaydedilemedi"),
+               isPresented: Binding(get: { saveError != nil }, set: { if !$0 { saveError = nil } })) {
+            Button(ui("OK", "Tamam")) { saveError = nil }
+        } message: { Text(saveError ?? "") }
     }
 
     // MARK: - Seitenleiste
@@ -310,7 +378,7 @@ struct Desk: View {
             // Eingabefeld
 
             TextEditor(text: $question)
-                .font(.system(size: 16))
+                .font(.system(size: size))
                 .padding(8)
                 .frame(
                     minHeight: 110,
@@ -351,7 +419,8 @@ struct Desk: View {
             .font(.headline)
 
             TextEditor(text: $memo)
-                .font(.system(size: 15))
+                .frame(minHeight: 60)
+                .font(.system(size: size))
                 .padding(8)
                 .overlay(
                     RoundedRectangle(cornerRadius: 10)
@@ -375,7 +444,7 @@ struct Desk: View {
         }
         .padding(24)
         .frame(width: 315)
-        .background(.white)
+        .background(paper)
     }
 
     // MARK: - Aufgabenkarten
@@ -389,7 +458,7 @@ struct Desk: View {
                 Text(g.title)
                     .font(
                         .system(
-                            size: 20,
+                            size: size + 5,
                             weight: .semibold
                         )
                     )
@@ -419,13 +488,13 @@ struct Desk: View {
 
             // Englische und persische Übersetzungen
 
-            HStack {
-                Text(g.en)
+            VStack(alignment: .leading, spacing: 4) {
+                Text(g.en).font(.system(size: size))
 
-                Text("·")
+
 
                 Text(g.fa)
-                    .font(.system(size: 16))
+                    .font(.system(size: size))
             }
             .foregroundStyle(.secondary)
 
@@ -462,7 +531,7 @@ struct Desk: View {
                         )
 
                         Text(g.steps[j])
-                            .font(.system(size: 15))
+                            .font(.system(size: size))
                             .strikethrough(checked)
                             .fixedSize(
                                 horizontal: false,
@@ -483,7 +552,7 @@ struct Desk: View {
         }
         .padding(20)
         .background(
-            .white,
+            paper,
             in: RoundedRectangle(cornerRadius: 16)
         )
     }
